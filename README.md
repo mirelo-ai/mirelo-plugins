@@ -10,7 +10,7 @@ Use a Mirelo Studio account and sign in through Mirelo OAuth when connecting. Co
 
 This repository packages the same Mirelo integration for Cursor and Claude. Each platform has its own manifest and MCP configuration; the workflow skills, assets, license, and service documentation are shared. GitHub redirects the earlier Cursor repository URL to this repository, preserving existing installation links.
 
-These packages are being prepared for Marketplace and Directory review and are not yet listed.
+The Cursor plugin is listed on the [community directory](https://grok-build.directory/plugins/mirelo) and is being submitted to the official Cursor Marketplace.
 
 ### Cursor
 

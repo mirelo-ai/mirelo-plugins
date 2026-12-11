@@ -1,6 +1,7 @@
 {
   "name": "mirelo",
-  "version": "1.0.2",
+  "displayName": "Mirelo Studio",
+  "version": "1.0.3",
   "description": "Generate and edit sound effects from text or video, and convert recordings into MIDI and notation. Requires a Mirelo account and credits.",
   "author": {
     "name": "Mirelo AI"
