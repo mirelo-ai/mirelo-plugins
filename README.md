@@ -10,11 +10,15 @@ Use a Mirelo Studio account and sign in through Mirelo OAuth when connecting. Co
 
 This repository packages the same Mirelo integration for Cursor and Claude. Each platform has its own manifest and MCP configuration; the workflow skills, assets, license, and service documentation are shared. GitHub redirects the earlier Cursor repository URL to this repository, preserving existing installation links.
 
-The Cursor plugin is listed on the [community directory](https://grok-build.directory/plugins/mirelo) and is being submitted to the official Cursor Marketplace.
-
 ### Cursor
 
-Add `https://github.com/mirelo-ai/mirelo-plugins` as a plugin marketplace in Cursor and select Mirelo. For local testing, place this folder under `~/.cursor/plugins/local/mirelo` and reload Cursor; local plugin imports must be allowed by your workspace. Connect the Mirelo MCP server and sign in through Mirelo OAuth.
+Sign in and add [Mirelo Studio from the Grok Marketplace](https://cursor.com/marketplace/mirelo), or run `/add-plugin mirelo` in Cursor. Then connect the Mirelo MCP server and sign in with your Mirelo account.
+
+You can also find Mirelo Studio in the [community directory](https://grok-build.directory/plugins/mirelo).
+
+#### Manual installation and local testing
+
+To install from GitHub, add `https://github.com/mirelo-ai/mirelo-plugins` as a plugin marketplace in Cursor and select Mirelo Studio. For local testing, place this folder under `~/.cursor/plugins/local/mirelo` and reload Cursor. Your workspace must allow local plugin imports.
 
 Alternatively, add the contents of `mcp.json` to your Cursor MCP configuration, preserving other server entries. Manual configuration tests the server connection; it does not verify Marketplace installation.
 
