@@ -1,7 +1,10 @@
 {
   "mcpServers": {
     "mirelo": {
-      "url": "https://mcp.mirelo.ai/mcp"
+      "url": "https://mcp.mirelo.ai/mcp",
+      "auth": {
+        "CLIENT_ID": "https://cursor.com/oauth/mcp-client.json"
+      }
     }
   }
 }
