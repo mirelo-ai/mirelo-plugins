@@ -1,4 +1,4 @@
-# Mirelo plugins for Cursor and Claude
+# Mirelo plugins for Cursor, Grok, and Claude
 
 Generate sound effects, foley, and ambience from text or video, edit existing audio, and transcribe recordings into MIDI and notation. This plugin pairs Mirelo's hosted MCP connector with two workflow skills: sound design and Audio-to-MIDI.
 
@@ -8,7 +8,7 @@ Use a Mirelo Studio account and sign in through Mirelo OAuth when connecting. Co
 
 ## Install and connect
 
-This repository packages the same Mirelo integration for Cursor and Claude. Each platform has its own manifest and MCP configuration; the workflow skills, assets, license, and service documentation are shared. GitHub redirects the earlier Cursor repository URL to this repository, preserving existing installation links.
+Cursor, Grok, and Claude share the same Mirelo server and workflow skills. Each client handles sign-in through its own plugin configuration.
 
 ### Cursor
 
@@ -16,11 +16,24 @@ Sign in and add [Mirelo Studio from the Grok Marketplace](https://cursor.com/mar
 
 You can also find Mirelo Studio in the [community directory](https://grok-build.directory/plugins/mirelo).
 
+#### Move from the old GitHub plugin
+
+If Cursor says `mirelo` is already added from another marketplace, check which copy you installed. Skip these steps if you already use the official Marketplace listing.
+
+1. Open [Personal plugins](https://cursor.com/dashboard/plugins?view=personal), select `mirelo`, and check **View source**. The old GitHub marketplace used `mirelo-ai/mirelo-cursor-plugin`, which now redirects to this repository.
+2. Select **Disconnect** only on the old personal plugin and confirm. Leave the marketplace source, team plugins, and other MCP connections in place.
+3. Open [Mirelo Studio](https://cursor.com/marketplace/mirelo) and choose **Add to Cursor** > **Add for Myself** > **Add Plugin**.
+4. Return to **Personal plugins**, open **Mirelo Studio**, and choose **Authenticate**. Sign in to Mirelo, review the permissions, and select **Allow**. Reopen the plugin and check that the **Mirelo** server shows **Connected**.
+
 #### Manual installation and local testing
 
 To install from GitHub, add `https://github.com/mirelo-ai/mirelo-plugins` as a plugin marketplace in Cursor and select Mirelo Studio. For local testing, place this folder under `~/.cursor/plugins/local/mirelo` and reload Cursor. Your workspace must allow local plugin imports.
 
 Alternatively, add the contents of `mcp.json` to your Cursor MCP configuration, preserving other server entries. Manual configuration tests the server connection; it does not verify Marketplace installation.
+
+### Grok CLI
+
+From the repository root, run `grok plugin install . --trust` after reviewing the plugin files. Then run `grok mcp login mirelo` and sign in to Mirelo. Keep port `8787` free during sign-in so Grok can receive the browser callback.
 
 ### Claude
 
@@ -47,9 +60,10 @@ The connector supports account and credit checks, cost estimates, uploads, media
 ## Repository layout
 
 - `.cursor-plugin/plugin.json` and `.cursor-plugin/marketplace.json`: Cursor plugin and repository installation metadata.
-- `mcp.json`: Cursor MCP connection.
+- `mcp.json` configures the Cursor MCP connection.
+- `.grok-plugin/plugin.json` points Grok CLI to `.grok-plugin/mcp.json` for its OAuth client ID and callback port.
 - `.claude-plugin/plugin.json`: Claude plugin metadata.
-- `.mcp.json`: Claude MCP connection.
+- `.mcp.json` provides the Claude MCP connection. It also includes Cursor’s OAuth client ID for Marketplace clients that read this file.
 - `skills/`: shared sound design and Audio-to-MIDI workflows.
 - `assets/`, `LICENSE`, and `NOTICE`: shared branding and licensing.
 

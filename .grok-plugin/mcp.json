@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "mirelo": {
+      "type": "http",
+      "url": "https://mcp.mirelo.ai/mcp",
+      "oauth": {
+        "clientId": "https://grok.com/oauth/mcp-client.json",
+        "callbackPort": 8787
+      }
+    }
+  }
+}
