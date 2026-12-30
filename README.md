@@ -12,9 +12,7 @@ Cursor, Grok, and Claude share the same Mirelo server and workflow skills. Each 
 
 ### Cursor
 
-Sign in and add [Mirelo Studio from the Grok Marketplace](https://cursor.com/marketplace/mirelo), or run `/add-plugin mirelo` in Cursor. Then connect the Mirelo MCP server and sign in with your Mirelo account.
-
-You can also find Mirelo Studio in the [community directory](https://grok-build.directory/plugins/mirelo).
+Sign in and add [Mirelo Studio from the Cursor Marketplace](https://cursor.com/marketplace/mirelo/mirelo), or run `/add-plugin mirelo` in Cursor. Then connect the Mirelo MCP server and sign in with your Mirelo account.
 
 #### Move from the old GitHub plugin
 
@@ -22,7 +20,7 @@ If Cursor says `mirelo` is already added from another marketplace, check which c
 
 1. Open [Personal plugins](https://cursor.com/dashboard/plugins?view=personal), select `mirelo`, and check **View source**. The old GitHub marketplace used `mirelo-ai/mirelo-cursor-plugin`, which now redirects to this repository.
 2. Select **Disconnect** only on the old personal plugin and confirm. Leave the marketplace source, team plugins, and other MCP connections in place.
-3. Open [Mirelo Studio](https://cursor.com/marketplace/mirelo) and choose **Add to Cursor** > **Add for Myself** > **Add Plugin**.
+3. Open [Mirelo Studio](https://cursor.com/marketplace/mirelo/mirelo) and choose **Add to Cursor**. If prompted, select **Add for Myself**. Confirm with **Add Plugin**.
 4. Return to **Personal plugins**, open **Mirelo Studio**, and choose **Authenticate**. Sign in to Mirelo, review the permissions, and select **Allow**. Reopen the plugin and check that the **Mirelo** server shows **Connected**.
 
 #### Manual installation and local testing
@@ -31,7 +29,11 @@ To install from GitHub, add `https://github.com/mirelo-ai/mirelo-plugins` as a p
 
 Alternatively, add the contents of `mcp.json` to your Cursor MCP configuration, preserving other server entries. Manual configuration tests the server connection; it does not verify Marketplace installation.
 
-### Grok CLI
+### Grok
+
+The [Grok Plugin Marketplace](https://grok.com/marketplace/plugins) updates periodically. If Mirelo Studio doesn’t appear in search, use the [Cursor Marketplace listing](https://cursor.com/marketplace/mirelo/mirelo) to view the plugin. The [community directory](https://grok-build.directory/plugins/mirelo) is a separate catalog.
+
+#### Grok CLI
 
 From the repository root, run `grok plugin install . --trust` after reviewing the plugin files. Then run `grok mcp login mirelo` and sign in to Mirelo. Keep port `8787` free during sign-in so Grok can receive the browser callback.
 
